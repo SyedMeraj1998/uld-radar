@@ -38,21 +38,9 @@ planning and human decisions have to work as one connected workflow.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    A[Synthetic dataset<br/>5,000 ULD records] --> B[Hybrid IoT layers<br/>RFID / BLE / NB-IoT / Iridium]
-    B --> C[Rule-based<br/>risk engine]
-    C --> D[Ridge Regression<br/>shortage forecast]
-    C --> E[AI Agent<br/>Mission Planner]
-    D --> E
-    E --> F[Selected-case investigation<br/>Gemini as backend LLM]
-    C --> G[Recovery Simulation<br/>scenario packets]
-    F --> H{Manager review<br/>and approval}
-    G --> H
-    H --> I[Manual recovery]
-    H --> J[Supervisor escalation]
-    H --> K[Approved email report]
-```
+![ULD Radar architecture](docs/images/architecture.png)
+
+Four layers: hybrid IoT tracking feeds a transparent rule engine and forecasting model, the AI Agent turns exceptions into ranked missions, and every action waits for a manager's approval. The AnyLogic model validates the workflow end to end.
 
 ## Key results (synthetic data)
 
