@@ -1,0 +1,475 @@
+@import "tailwindcss";
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html[data-theme="light"],
+body[data-theme="light"] {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+html[data-theme="dark"],
+body[data-theme="dark"] {
+  background: #020617;
+  color: #e5e7eb;
+}
+
+/* Leaflet map defaults */
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  background: #020617;
+}
+
+html[data-theme="light"] .leaflet-container {
+  background: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .leaflet-container {
+  background: #020617 !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border-radius: 14px;
+  border: 1px solid #334155;
+}
+
+.leaflet-popup-tip {
+  background: #0f172a !important;
+}
+
+/* ULD map marker support */
+.uld-marker {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 2px solid white;
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.45);
+}
+
+.uld-marker::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: white;
+}
+
+.uld-marker-normal {
+  background: #10b981;
+}
+
+.uld-marker-warning {
+  background: #f59e0b;
+}
+
+.uld-marker-critical {
+  background: #ef4444;
+  animation: critical-pulse 1.1s infinite;
+}
+
+.uld-marker-selected {
+  width: 24px;
+  height: 24px;
+  background: #22d3ee;
+  box-shadow: 0 0 22px rgba(34, 211, 238, 0.95);
+}
+
+.airport-pin {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 2px solid white;
+  background: #38bdf8;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+}
+
+@keyframes critical-pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75);
+  }
+
+  70% {
+    transform: scale(1.3);
+    box-shadow: 0 0 0 14px rgba(239, 68, 68, 0);
+  }
+
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+/* Light mode professional defaults */
+html[data-theme="light"] body,
+html[data-theme="light"] main,
+html[data-theme="light"] section,
+html[data-theme="light"] div,
+html[data-theme="light"] p,
+html[data-theme="light"] span,
+html[data-theme="light"] label,
+html[data-theme="light"] h1,
+html[data-theme="light"] h2,
+html[data-theme="light"] h3,
+html[data-theme="light"] h4,
+html[data-theme="light"] h5,
+html[data-theme="light"] h6,
+html[data-theme="light"] td,
+html[data-theme="light"] th,
+html[data-theme="light"] li,
+html[data-theme="light"] button,
+html[data-theme="light"] input,
+html[data-theme="light"] select,
+html[data-theme="light"] textarea {
+  color: inherit;
+}
+
+/* Dark mode layout surfaces */
+html[data-theme="dark"] .bg-slate-100,
+html[data-theme="dark"] .bg-slate-50 {
+  background-color: #0f172a !important;
+}
+
+html[data-theme="dark"] .bg-white,
+html[data-theme="dark"] .bg-white\/95 {
+  background-color: #111827 !important;
+}
+
+html[data-theme="dark"] .bg-slate-900,
+html[data-theme="dark"] .bg-slate-950 {
+  background-color: #020617 !important;
+}
+
+html[data-theme="dark"] .bg-slate-800 {
+  background-color: #1e293b !important;
+}
+
+/* Dark mode borders */
+html[data-theme="dark"] .border-slate-200,
+html[data-theme="dark"] .border-slate-300 {
+  border-color: #334155 !important;
+}
+
+html[data-theme="dark"] .border-slate-700,
+html[data-theme="dark"] .border-slate-800 {
+  border-color: #475569 !important;
+}
+
+/* Dark mode text */
+html[data-theme="dark"] .text-slate-950,
+html[data-theme="dark"] .text-slate-900,
+html[data-theme="dark"] .text-slate-800 {
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .text-slate-700,
+html[data-theme="dark"] .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .text-slate-500,
+html[data-theme="dark"] .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+/* Dark mode inputs */
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Dark mode table */
+html[data-theme="dark"] thead,
+html[data-theme="dark"] .bg-slate-50 {
+  background-color: #0f172a !important;
+}
+
+html[data-theme="dark"] tr.hover\:bg-slate-50:hover,
+html[data-theme="dark"] .hover\:bg-slate-50:hover {
+  background-color: #1e293b !important;
+}
+
+/* Dark mode selected rows */
+html[data-theme="dark"] .bg-cyan-50 {
+  background-color: rgba(8, 145, 178, 0.16) !important;
+}
+
+html[data-theme="dark"] .bg-emerald-50 {
+  background-color: rgba(5, 150, 105, 0.16) !important;
+}
+
+html[data-theme="dark"] .bg-amber-50 {
+  background-color: rgba(217, 119, 6, 0.16) !important;
+}
+
+html[data-theme="dark"] .bg-red-50 {
+  background-color: rgba(220, 38, 38, 0.16) !important;
+}
+
+html[data-theme="dark"] .bg-violet-50 {
+  background-color: rgba(124, 58, 237, 0.16) !important;
+}
+
+/* Keep status colors visible */
+.text-red-700,
+.text-red-600,
+.text-red-500,
+.text-red-400,
+.text-red-300 {
+  color: #dc2626 !important;
+}
+
+.text-amber-700,
+.text-amber-600,
+.text-amber-500,
+.text-amber-400,
+.text-amber-300 {
+  color: #b45309 !important;
+}
+
+.text-emerald-700,
+.text-emerald-600,
+.text-emerald-500,
+.text-emerald-400,
+.text-emerald-300 {
+  color: #047857 !important;
+}
+
+.text-cyan-700,
+.text-cyan-600,
+.text-cyan-500,
+.text-cyan-400,
+.text-cyan-300,
+.text-cyan-200,
+.text-cyan-100 {
+  color: #03657a !important;
+}
+
+.text-violet-700,
+.text-violet-600,
+.text-violet-500,
+.text-violet-400,
+.text-violet-300 {
+  color: #6d28d9 !important;
+}
+
+/* Improve colored text in dark mode */
+html[data-theme="dark"] .text-cyan-700,
+html[data-theme="dark"] .text-cyan-600,
+html[data-theme="dark"] .text-cyan-500,
+html[data-theme="dark"] .text-cyan-400 {
+  color: #67e8f9 !important;
+}
+
+html[data-theme="dark"] .text-emerald-700,
+html[data-theme="dark"] .text-emerald-600,
+html[data-theme="dark"] .text-emerald-500 {
+  color: #6ee7b7 !important;
+}
+
+html[data-theme="dark"] .text-amber-700,
+html[data-theme="dark"] .text-amber-600,
+html[data-theme="dark"] .text-amber-500 {
+  color: #fcd34d !important;
+}
+
+html[data-theme="dark"] .text-red-700,
+html[data-theme="dark"] .text-red-600,
+html[data-theme="dark"] .text-red-500 {
+  color: #fca5a5 !important;
+}
+
+html[data-theme="dark"] .text-violet-700,
+html[data-theme="dark"] .text-violet-600,
+html[data-theme="dark"] .text-violet-500 {
+  color: #c4b5fd !important;
+}
+
+/* Red badges must keep white text */
+.bg-red-500,
+.bg-red-600,
+.bg-red-700,
+.bg-red-500 *,
+.bg-red-600 *,
+.bg-red-700 * {
+  color: #ffffff !important;
+}
+
+/* Buttons and shadows */
+html[data-theme="dark"] .shadow-sm,
+html[data-theme="dark"] .shadow-xl {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28) !important;
+}
+
+html[data-theme="dark"] .ring-cyan-200,
+html[data-theme="dark"] .ring-emerald-200,
+html[data-theme="dark"] .ring-amber-200,
+html[data-theme="dark"] .ring-red-200,
+html[data-theme="dark"] .ring-violet-200 {
+  --tw-ring-color: rgba(148, 163, 184, 0.35) !important;
+}
+
+/* Final dark-mode fixes for translucent cards and stream panels */
+html[data-theme="dark"] [class*="bg-white/"],
+html[data-theme="dark"] .bg-white\/70,
+html[data-theme="dark"] .bg-white\/75,
+html[data-theme="dark"] .bg-white\/80,
+html[data-theme="dark"] .bg-white\/90,
+html[data-theme="dark"] .bg-white\/95 {
+  background-color: rgba(15, 23, 42, 0.92) !important;
+}
+
+html[data-theme="dark"] .bg-red-50,
+html[data-theme="dark"] .bg-rose-50,
+html[data-theme="dark"] .bg-pink-50 {
+  background-color: rgba(127, 29, 29, 0.28) !important;
+}
+
+html[data-theme="dark"] .bg-amber-50 {
+  background-color: rgba(120, 53, 15, 0.28) !important;
+}
+
+html[data-theme="dark"] .bg-emerald-50 {
+  background-color: rgba(6, 78, 59, 0.28) !important;
+}
+
+html[data-theme="dark"] .bg-cyan-50 {
+  background-color: rgba(22, 78, 99, 0.28) !important;
+}
+
+html[data-theme="dark"] .bg-violet-50 {
+  background-color: rgba(76, 29, 149, 0.28) !important;
+}
+
+/* Make nested card text readable in dark mode */
+html[data-theme="dark"] [class*="bg-white/"] p,
+html[data-theme="dark"] [class*="bg-white/"] span,
+html[data-theme="dark"] [class*="bg-white/"] div,
+html[data-theme="dark"] [class*="bg-white/"] strong,
+html[data-theme="dark"] [class*="bg-white/"] label,
+html[data-theme="dark"] .bg-white\/70 p,
+html[data-theme="dark"] .bg-white\/75 p,
+html[data-theme="dark"] .bg-white\/80 p,
+html[data-theme="dark"] .bg-white\/90 p,
+html[data-theme="dark"] .bg-white\/95 p {
+  color: #e5e7eb !important;
+}
+
+/* Forecast and latest-notification card readability */
+html[data-theme="dark"] .text-slate-900,
+html[data-theme="dark"] .text-slate-950 {
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .text-slate-800,
+html[data-theme="dark"] .text-slate-700 {
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"] .text-slate-600,
+html[data-theme="dark"] .text-slate-500 {
+  color: #cbd5e1 !important;
+}
+
+/* Keep buttons readable in dark mode */
+html[data-theme="dark"] button {
+  border-color: #334155 !important;
+}
+
+html[data-theme="dark"] button.bg-white,
+html[data-theme="dark"] button[class*="bg-white/"] {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+}
+
+/* Keep light mode unchanged */
+html[data-theme="light"] [class*="bg-white/"] {
+  background-color: rgba(255, 255, 255, 0.75);
+}
+/* Final light-mode fix for dashboard detail panels */
+html[data-theme="light"] .bg-slate-950,
+html[data-theme="light"] .bg-slate-950\/70,
+html[data-theme="light"] .bg-slate-950\/80,
+html[data-theme="light"] .bg-slate-950\/90,
+html[data-theme="light"] .bg-slate-950\/95,
+html[data-theme="light"] .bg-slate-900,
+html[data-theme="light"] .bg-slate-900\/60,
+html[data-theme="light"] .bg-slate-900\/70,
+html[data-theme="light"] .bg-slate-900\/80,
+html[data-theme="light"] .bg-slate-800,
+html[data-theme="light"] .bg-slate-800\/60,
+html[data-theme="light"] .bg-slate-800\/70,
+html[data-theme="light"] .bg-slate-800\/80 {
+  background-color: #ffffff !important;
+}
+
+html[data-theme="light"] .bg-slate-700,
+html[data-theme="light"] .bg-slate-700\/60,
+html[data-theme="light"] .bg-slate-700\/70,
+html[data-theme="light"] .bg-slate-700\/80 {
+  background-color: #f8fafc !important;
+}
+
+html[data-theme="light"] .border-slate-800,
+html[data-theme="light"] .border-slate-700,
+html[data-theme="light"] .border-slate-600 {
+  border-color: #e2e8f0 !important;
+}
+
+html[data-theme="light"] .text-slate-50,
+html[data-theme="light"] .text-slate-100,
+html[data-theme="light"] .text-slate-200,
+html[data-theme="light"] .text-slate-300 {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .text-slate-400,
+html[data-theme="light"] .text-slate-500 {
+  color: #64748b !important;
+}
+
+html[data-theme="light"] .text-slate-600,
+html[data-theme="light"] .text-slate-700,
+html[data-theme="light"] .text-slate-800,
+html[data-theme="light"] .text-slate-900,
+html[data-theme="light"] .text-slate-950 {
+  color: #0f172a !important;
+}
+
+/* Light mode fix for empty dark blocks inside ULD detail panel */
+html[data-theme="light"] .shadow-black\/20,
+html[data-theme="light"] .shadow-black\/30,
+html[data-theme="light"] .shadow-black\/40 {
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08) !important;
+}
+
+/* Keep map itself dark if it intentionally uses dark container */
+html[data-theme="light"] .leaflet-container {
+  background: #e2e8f0 !important;
+}

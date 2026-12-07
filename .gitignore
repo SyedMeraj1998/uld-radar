@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Environment files (contain API keys and passwords)
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+dist-ssr/
+
+# Runtime logs and uploads
+logs/
+*.log
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Python
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# AnyLogic generated files
+simulation/**/*.class
+simulation/**/*.jar
+
+# Editor and OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
