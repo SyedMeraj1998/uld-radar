@@ -1,5 +1,7 @@
 # ULD Radar
 
+![ULD Radar: tracking a ULD as it is loaded onto an aircraft](docs/images/banner.gif)
+
 **A hybrid IoT and AI decision-support system for global Unit Load Device (ULD) tracking.**
 
 Master's thesis project, National Kaohsiung Normal University (NKNU), Taiwan, 2026.
