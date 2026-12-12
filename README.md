@@ -42,6 +42,20 @@ planning and human decisions have to work as one connected workflow.
 
 Four layers: hybrid IoT tracking feeds a transparent rule engine and forecasting model, the AI Agent turns exceptions into ranked missions, and every action waits for a manager's approval. The AnyLogic model validates the workflow end to end.
 
+## Screenshots
+
+**Dashboard:** 5,000 ULDs mapped across 10 destination routes, with a detail panel for the selected unit.
+![Dashboard](docs/images/dashboard.png)
+
+**AI Agent Mission Planner:** exception cases grouped into ranked missions, each with an action package for manager review.
+![AI Agent](docs/images/ai-agent.png)
+
+**Recovery Simulation:** a single ULD played through diagnosis, the tracking layers and human review.
+![Recovery Simulation](docs/images/recovery-simulation.png)
+
+**AI Forecast:** demand, safe reusable supply and shortage risk per destination hub.
+![AI Forecast](docs/images/forecast.png)
+
 ## Key results (synthetic data)
 
 | Metric | Result |

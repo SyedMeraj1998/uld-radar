@@ -709,7 +709,9 @@ function RecoverySimulationPage() {
 
         .playback-input-card {
           display: grid;
-          grid-template-columns: 190px minmax(320px, 1.4fr) 190px minmax(250px, 1fr) minmax(190px, 250px) 160px auto auto;
+          /* Wraps to the available width instead of forcing a fixed 8-column row,
+             so the controls never overflow the card next to the app sidebar. */
+          grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
           gap: 14px;
           align-items: end;
           margin-bottom: 18px;
@@ -718,6 +720,14 @@ function RecoverySimulationPage() {
           border-radius: 22px;
           background: var(--vr-card);
           box-shadow: var(--vr-shadow);
+        }
+
+        .playback-input-card > * {
+          min-width: 0;
+        }
+
+        .field-group-wide {
+          grid-column: span 2;
         }
 
         .field-group label {
@@ -774,6 +784,13 @@ function RecoverySimulationPage() {
 
         .run-btn {
           background: #2563eb;
+          color: #ffffff;
+        }
+
+        /* Keeps white text on the coloured buttons; the global light-theme
+           rule in index.css would otherwise make it inherit dark text. */
+        .visual-recovery-page .find-btn,
+        .visual-recovery-page .run-btn {
           color: #ffffff;
         }
 
@@ -1446,11 +1463,6 @@ function RecoverySimulationPage() {
           padding: 18px;
         }
 
-        @media (max-width: 1450px) {
-          .playback-input-card {
-            grid-template-columns: 1fr 1fr 1fr;
-          }
-        }
 
         @media (max-width: 1100px) {
           .summary-grid {
@@ -1473,6 +1485,10 @@ function RecoverySimulationPage() {
 
           .playback-input-card {
             grid-template-columns: 1fr;
+          }
+
+          .field-group-wide {
+            grid-column: auto;
           }
 
           .stage-flow {
@@ -1522,7 +1538,7 @@ function RecoverySimulationPage() {
           </select>
         </div>
 
-        <div className="field-group">
+        <div className="field-group field-group-wide">
           <label>Select Dataset ULD</label>
           <select
             className="visual-select"
