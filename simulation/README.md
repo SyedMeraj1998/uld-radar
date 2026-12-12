@@ -32,7 +32,12 @@ human review to manual recovery or supervisor escalation.
 | Manually recovered | 20 |
 | Escalated to supervisor | 19 |
 
-## How to open
+## Run it online
+
+The model is public on AnyLogic Cloud and runs in the browser without installing anything:
+**[ULD_Complete_System on AnyLogic Cloud](https://cloud.anylogic.com/model/f5cb1bbb-7f30-4a3e-a3b1-41b6b0c7a65f)**
+
+## How to open locally
 
 1. Install [AnyLogic](https://www.anylogic.com/downloads/) (8.9 or newer)
 2. File, Open, select `ULD_Complete_System.alp`

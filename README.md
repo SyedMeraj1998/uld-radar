@@ -11,6 +11,8 @@ Master's thesis project, National Kaohsiung Normal University (NKNU), Taiwan, 20
 ![AnyLogic](https://img.shields.io/badge/Simulation-AnyLogic-E4002B)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 
+**[▶ Run the AnyLogic simulation in your browser](https://cloud.anylogic.com/model/f5cb1bbb-7f30-4a3e-a3b1-41b6b0c7a65f)** (no installation needed)
+
 > **Proof of concept.** All results come from a synthetic dataset of 5,000 ULD records and simulation.
 > No real airline data or physical tracking hardware was used.
 
@@ -144,7 +146,7 @@ jupyter notebook forecasting_comparison.ipynb
 
 ### 4. AnyLogic model (optional)
 
-Open `simulation/ULD_Complete_System.alp` in AnyLogic 8.9 or newer. See
+Run it online in [AnyLogic Cloud](https://cloud.anylogic.com/model/f5cb1bbb-7f30-4a3e-a3b1-41b6b0c7a65f), or open `simulation/ULD_Complete_System.alp` in AnyLogic 8.9 or newer. See
 [`simulation/README.md`](simulation/README.md).
 
 ## API overview
